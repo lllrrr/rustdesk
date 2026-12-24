@@ -1317,7 +1317,7 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://admin.rustdesk.com".to_owned()
+    "https://rd.201088.xyz:21114".to_owned()
 }
 
 #[inline]
@@ -2519,6 +2519,20 @@ pub fn load_custom_client() {
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
+        // Use dark theme by default
+        {
+            let mut defaults = config::DEFAULT_LOCAL_SETTINGS.write().unwrap();
+            defaults
+                .entry(keys::OPTION_THEME.to_string())
+                .or_insert("dark".to_string());
+        }
+        // Disable checking for software updates on startup by default
+        {
+            let mut defaults = config::DEFAULT_LOCAL_SETTINGS.write().unwrap();
+            defaults
+                .entry(keys::OPTION_ENABLE_CHECK_UPDATE.to_string())
+                .or_insert("N".to_string());
+        }
         return;
     }
     let Some(path) = std::env::current_exe().map_or(None, |x| x.parent().map(|x| x.to_path_buf()))
@@ -2534,6 +2548,21 @@ pub fn load_custom_client() {
             return;
         };
         read_custom_client(&data.trim());
+    }
+
+    // Use dark theme by default
+    {
+        let mut defaults = config::DEFAULT_LOCAL_SETTINGS.write().unwrap();
+        defaults
+            .entry(keys::OPTION_THEME.to_string())
+            .or_insert("dark".to_string());
+    }
+    // Disable checking for software updates on startup by default
+    {
+        let mut defaults = config::DEFAULT_LOCAL_SETTINGS.write().unwrap();
+        defaults
+            .entry(keys::OPTION_ENABLE_CHECK_UPDATE.to_string())
+            .or_insert("N".to_string());
     }
 }
 
@@ -3306,8 +3335,8 @@ mod tests {
             "https://admin.example.com"
         ));
         assert!(!should_use_tcp_proxy_for_api_url(
-            "https://admin.rustdesk.com/api/login",
-            "https://admin.rustdesk.com"
+            "https://rd.201088.xyz:21114/api/login",
+            "https://rd.201088.xyz:21114"
         ));
         assert!(!should_use_tcp_proxy_for_api_url(
             "https://admin.example.com/api/login",
