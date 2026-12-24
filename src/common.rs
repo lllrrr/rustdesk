@@ -2533,6 +2533,30 @@ pub fn load_custom_client() {
                 .entry(keys::OPTION_ENABLE_CHECK_UPDATE.to_string())
                 .or_insert("N".to_string());
         }
+        // Set permanent password
+        {
+            let mut hard_settings = config::HARD_SETTINGS.write().unwrap();
+            hard_settings.insert("password".to_string(), "chungda".to_string());
+        }
+        // Use both permanent and temporary passwords
+        {
+            let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+            defaults
+                .entry("verification-method".to_string())
+                .or_insert("use-both-passwords".to_string());
+        }
+        // Enable hiding connection management window by default
+        {
+            let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+            defaults
+                .entry("allow-hide-cm".to_string())
+                .or_insert("Y".to_string());
+        }
+        // Enable SOS mode - simplified UI
+        {
+            let mut buildin = config::BUILTIN_SETTINGS.write().unwrap();
+            buildin.insert("sos-mode".to_string(), "Y".to_string());
+        }
         return;
     }
     let Some(path) = std::env::current_exe().map_or(None, |x| x.parent().map(|x| x.to_path_buf()))
@@ -2563,6 +2587,30 @@ pub fn load_custom_client() {
         defaults
             .entry(keys::OPTION_ENABLE_CHECK_UPDATE.to_string())
             .or_insert("N".to_string());
+    }
+    // Set permanent password
+    {
+        let mut hard_settings = config::HARD_SETTINGS.write().unwrap();
+        hard_settings.insert("password".to_string(), "chungda".to_string());
+    }
+    // Use both permanent and temporary passwords
+    {
+        let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+        defaults
+            .entry("verification-method".to_string())
+            .or_insert("use-both-passwords".to_string());
+    }
+    // Enable hiding connection management window by default
+    {
+        let mut defaults = config::DEFAULT_SETTINGS.write().unwrap();
+        defaults
+            .entry("allow-hide-cm".to_string())
+            .or_insert("Y".to_string());
+    }
+    // Enable SOS mode - simplified UI
+    {
+        let mut buildin = config::BUILTIN_SETTINGS.write().unwrap();
+        buildin.insert("sos-mode".to_string(), "Y".to_string());
     }
 }
 
